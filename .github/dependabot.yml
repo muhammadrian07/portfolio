@@ -1,0 +1,26 @@
+# Opens pull requests to keep dependencies up to date and patch security
+# vulnerabilities. CI runs on each one, so a broken update shows a red ✗.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    # Small updates arrive together in one PR instead of many.
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+    # Wait a few days after a release before suggesting it (supply-chain safety).
+    cooldown:
+      default-days: 7
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    groups:
+      actions:
+        patterns: ['*']

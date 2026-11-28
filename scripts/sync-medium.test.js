@@ -1,4 +1,4 @@
-import { cleanContent, mergePosts, parseFeed, slugFromLink } from './sync-medium.js';
+import { cleanContent, mergePosts, parseFeed, safeHttpsUrl, slugFromLink } from './sync-medium.js';
 
 const item = (id, title, body, date = 'Sat, 28 Nov 2026 19:01:09 GMT') => `
   <item>
@@ -85,5 +85,65 @@ describe('Medium content quirks', () => {
     expect(post.meta.title).toBe('Support Vector Machine Example: The Maximum Margin, Worked by Hand');
     expect(post.html.startsWith('<figure>')).toBe(true);
     expect(post.meta.excerpt).toBe('Eight points, two classes.');
+  });
+});
+
+describe('security: untrusted feed data', () => {
+  test('article HTML is stripped of every script vector', () => {
+    const attacks = [
+      '<a href="javascript:alert(1)">x</a>',
+      '<a href="JaVaScRiPt:alert(1)">x</a>',
+      '<a href="&#106;avascript:alert(1)">x</a>',
+      '<img src="javascript:alert(1)">',
+      '<img src=x onerror=alert(1)>',
+      '<svg><script>alert(1)</script></svg>',
+      '<iframe src="https://evil.example"></iframe>',
+      '<p style="background:url(javascript:alert(1))">s</p>',
+      '<form action="https://evil.example"><input></form>',
+      '<a href="https://ok.example" onclick="alert(1)">ok</a>',
+      '<math><mtext><table><mglyph><style><img src=x onerror=alert(1)>',
+      '<noscript><p title="</noscript><img src=x onerror=alert(1)>">',
+    ];
+    for (const attack of attacks) {
+      expect(cleanContent(attack)).not.toMatch(/javascript:|onerror|onclick|<script|<iframe|<form|<svg|style=/i);
+    }
+  });
+
+  test('items with a non-https link are skipped', () => {
+    const bad = item('c3', 'Evil', '<p>hi</p>').replace(
+      /<link>[^<]*<\/link>/,
+      '<link>javascript:alert(1)//medium.com/@me/x-c3abcdef12</link>',
+    );
+    expect(parseFeed(feed(bad))).toEqual([]);
+  });
+
+  test('items with an unreadable date are skipped instead of crashing the sync', () => {
+    expect(parseFeed(feed(item('d4', 'T', '<p>hi</p>', 'not a date')))).toEqual([]);
+  });
+
+  test('cover images must be https', () => {
+    const [post] = parseFeed(
+      feed(item('e5', 'T', '<figure><img src="http://insecure.example/a.png" /></figure><p>x</p>')),
+    );
+    expect(post.meta.image).toBeNull();
+  });
+
+  test('slugs only ever contain a-z, 0-9 and dashes', () => {
+    expect(slugFromLink('https://medium.com/@x/%2e%2e%2f%2e%2e%2fetc-1234abcd')).toBe('');
+    expect(slugFromLink('https://medium.com/@x/..')).toBe('');
+    expect(slugFromLink('https://medium.com/@x/My-Post-1234abcd')).toBe('my-post');
+    const [post] = parseFeed(
+      feed(
+        item('f6', 'Заголовок', '<p>x</p>').replace(/<link>[^<]*/, '<link>https://medium.com/@me/%D0%B7-f6abcdef12'),
+      ),
+    );
+    expect(post.meta.slug).toMatch(/^[a-z0-9-]+$/);
+  });
+
+  test('safeHttpsUrl only accepts https addresses', () => {
+    expect(safeHttpsUrl('https://medium.com/@me/a')).toBe('https://medium.com/@me/a');
+    for (const bad of ['javascript:alert(1)', 'data:text/html,x', 'http://medium.com', '', 'not a url']) {
+      expect(safeHttpsUrl(bad)).toBeNull();
+    }
   });
 });

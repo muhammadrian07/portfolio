@@ -7,12 +7,18 @@ on:
     branches: [main]
   pull_request:
 
+# Read-only: CI only checks code, it never needs to change the repository.
+permissions:
+  contents: read
+
 jobs:
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - uses: actions/setup-node@v4
         with:

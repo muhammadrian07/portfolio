@@ -21,18 +21,25 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Don't leave a push-capable token in .git/config for every later step.
+          persist-credentials: false
 
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
           cache: npm
 
-      - run: npm ci
+      # The sync only needs plain JavaScript packages: never run their install scripts here.
+      - run: npm ci --ignore-scripts
 
       - name: Fetch Medium feed
         run: npm run sync:medium
 
+      # Only this step gets the write token, and only to push the synced posts.
       - name: Commit new or updated posts
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           git add src/content/medium
           if git diff --staged --quiet; then
@@ -42,4 +49,4 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "chore: sync Medium posts"
-          git push
+          git push "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:main

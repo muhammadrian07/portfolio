@@ -64,10 +64,27 @@ export function slugify(text) {
     .replace(/-+$/, '');
 }
 
-/** https://medium.com/@me/my-post-title-7922eab77889 -> my-post-title */
+const SAFE_SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+/**
+ * https://medium.com/@me/my-post-title-7922eab77889 -> my-post-title
+ * Returns '' unless the result is a plain slug (a-z, 0-9, dashes): slugs become
+ * file names and URLs, so nothing else is allowed through.
+ */
 export function slugFromLink(link) {
   const last = new URL(link).pathname.split('/').filter(Boolean).pop() || '';
-  return last.replace(/-[0-9a-f]{8,16}$/, '');
+  const slug = last.replace(/-[0-9a-f]{8,16}$/, '').toLowerCase();
+  return SAFE_SLUG.test(slug) ? slug : '';
+}
+
+/** The URL if it is a well-formed https:// address, otherwise null (blocks javascript:, data:, http: …). */
+export function safeHttpsUrl(value) {
+  try {
+    const url = new URL(String(value).trim());
+    return url.protocol === 'https:' && url.hostname ? url.href : null;
+  } catch {
+    return null;
+  }
 }
 
 /** Italic-only paragraphs and "Chart: …" lines are image captions, not the opening. */
@@ -178,28 +195,36 @@ export function parseFeed(xml) {
         }
       }
 
-      const mediumUrl = String(item.link).split('?')[0];
+      // Fields used outside the sanitized article body are checked here: a broken or
+      // malicious feed item is skipped rather than saved.
+      const mediumUrl = safeHttpsUrl(String(item.link ?? '').split('?')[0]);
+      const published = new Date(item.pubDate);
+      if (!mediumUrl || Number.isNaN(published.getTime())) {
+        console.warn(`  ⚠️  Skipped a feed item with an invalid link or date: ${String(item.link).slice(0, 80)}`);
+        return null;
+      }
       const guid = typeof item.guid === 'object' ? item.guid['#text'] : item.guid;
       const id = String(guid ?? mediumUrl)
         .split('/')
-        .pop();
+        .pop()
+        .replace(/[^A-Za-z0-9_-]/g, '');
       const html = cleanContent(raw);
       const cover = html.match(/<img[^>]*src="([^"]+)"/);
-      const published = new Date(item.pubDate);
-      const updated = item['atom:updated'] ? new Date(item['atom:updated']) : published;
+      const updatedDate = item['atom:updated'] ? new Date(item['atom:updated']) : published;
+      const updated = Number.isNaN(updatedDate.getTime()) ? published : updatedDate;
       const words = textOf(html).split(' ').filter(Boolean).length;
 
       return {
         meta: {
           id,
-          slug: slugFromLink(mediumUrl) || slugify(title),
+          slug: slugFromLink(mediumUrl) || slugify(title) || `post-${id.toLowerCase().replace(/_/g, '-')}`,
           title,
           excerpt: excerptFrom(html),
           date: published.toISOString().slice(0, 10),
           publishedAt: published.toISOString(),
           updatedAt: updated.toISOString(),
           tags: (item.category ?? []).map((c) => decodeEntities(String(c))),
-          image: cover ? decodeEntities(cover[1]) : null,
+          image: cover ? safeHttpsUrl(decodeEntities(cover[1])) : null,
           readingMinutes: Math.max(1, Math.round(words / WORDS_PER_MINUTE)),
           wordCount: words,
           isPreview: words < PREVIEW_WORD_LIMIT,
@@ -208,6 +233,7 @@ export function parseFeed(xml) {
         html,
       };
     })
+    .filter(Boolean)
     .sort((a, b) => b.meta.publishedAt.localeCompare(a.meta.publishedAt));
 }
 
