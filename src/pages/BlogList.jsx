@@ -1,50 +1,26 @@
-import React from 'react';
-import Navbar from '../components/Navbar';
-import Footer from '../components/Footer';
 import BlogCard from '../components/BlogCard';
-import { blogPosts } from '../data/blogs';
+import { getAllPosts } from '../lib/posts';
 
-/**
- * Blog List Page
- * 
- * Displays all blog posts in a card-based layout featuring:
- * - Navigation bar
- * - "Blogs" heading (41px, 800 weight)
- * - List of BlogCard components
- * - Footer
- * 
- * This page allows users to browse all available blog posts
- * and click "Read More" to view individual articles.
- */
 function BlogList() {
+  const posts = getAllPosts();
+
   return (
-    <div className="min-h-screen bg-bg-dark flex flex-col">
-      {/* Navigation */}
-      <Navbar />
-
-      {/* Main Content */}
-      <main className="flex-grow max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-        {/* Page Heading */}
-        <h1 className="text-5xl sm:text-6xl lg:text-7xl font-hero font-bold text-text-primary mb-12 sm:mb-16">
-          Blogs
+    <div className="mx-auto max-w-4xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+      <header>
+        <p className="text-sm font-semibold uppercase tracking-widest text-accent-green">Blog</p>
+        <h1 className="mt-2 text-4xl font-extrabold tracking-tight text-text-primary sm:text-5xl">
+          Notes on building AI systems
         </h1>
+        <p className="mt-4 max-w-2xl text-lg leading-8 text-text-secondary">
+          Practical write-ups on Retrieval-Augmented Generation, LLMs and taking AI from prototype to production.
+        </p>
+      </header>
 
-        {/* Blog Cards List */}
-        <div className="divide-y divide-border-dark">
-          {blogPosts.map((post) => (
-            <BlogCard
-              key={post.id}
-              id={post.id}
-              title={post.title}
-              excerpt={post.excerpt}
-              date={post.date}
-            />
-          ))}
-        </div>
-      </main>
-
-      {/* Footer */}
-      <Footer />
+      <div className="mt-12 grid gap-6">
+        {posts.map((post) => (
+          <BlogCard key={post.slug} post={post} />
+        ))}
+      </div>
     </div>
   );
 }

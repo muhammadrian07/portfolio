@@ -1,48 +1,29 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
+import { formatDate, readingTime } from '../lib/posts';
+import { ArrowRightIcon } from './Icons';
 
-/**
- * BlogCard Component
- * 
- * Reusable card for displaying blog post preview featuring:
- * - Title (23px, 500 weight)
- * - Excerpt text (18px, #9CA3AF)
- * - "Read More →" link to the full post
- * - Publication date
- * - Hover effects for interactivity
- * - Responsive padding and spacing
- * 
- * Props:
- * - id: Blog post unique identifier (used for routing)
- * - title: Blog post title (string)
- * - excerpt: Short excerpt of the blog content (string)
- * - date: Publication date (string)
- */
-function BlogCard({ id, title, excerpt, date }) {
+/** Preview of one post. The whole card is clickable via the title link. */
+function BlogCard({ post, headingLevel: Heading = 'h2' }) {
   return (
-    <article className="py-8 sm:py-10 border-b border-border-dark last:border-b-0 hover:bg-opacity-5 hover:bg-accent-green transition-colors duration-200 px-4 sm:px-6 lg:px-0">
-      {/* Blog Title */}
-      <h2 className="text-2xl sm:text-3xl font-blog-card-excerpt font-semibold text-text-primary mb-4">
-        {title}
-      </h2>
-
-      {/* Blog Excerpt */}
-      <p className="text-lg sm:text-xl text-text-secondary mb-4 leading-relaxed">
-        {excerpt}
+    <article className="group relative rounded-2xl border border-border-dark bg-surface p-6 transition-colors hover:border-accent-green/40 sm:p-8">
+      <p className="text-sm text-text-secondary">
+        <time dateTime={post.date}>{formatDate(post.date)}</time>
+        <span aria-hidden="true"> · </span>
+        {readingTime(post.content)} min read
       </p>
 
-      {/* Read More Link */}
-      <Link
-        to={`/blog/${id}`}
-        className="inline-block text-accent-green font-semibold hover:opacity-80 transition-opacity mb-4 text-base sm:text-lg"
-      >
-        Read More →
-      </Link>
+      <Heading className="mt-3 text-xl font-bold leading-snug text-text-primary sm:text-2xl">
+        <Link to={`/blog/${post.slug}`} className="after:absolute after:inset-0 after:content-['']">
+          {post.title}
+        </Link>
+      </Heading>
 
-      {/* Publication Date */}
-      <p className="text-sm sm:text-base text-text-secondary">
-        {date}
-      </p>
+      <p className="mt-3 leading-7 text-text-secondary">{post.excerpt}</p>
+
+      <span className="mt-5 inline-flex items-center gap-1.5 font-semibold text-accent-green" aria-hidden="true">
+        Read article
+        <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+      </span>
     </article>
   );
 }

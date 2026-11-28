@@ -1,24 +1,26 @@
 /**
- * Blog Data
- * 
- * Sample blog posts with RAG (Retrieval-Augmented Generation) themed content
- * Each blog post includes: id, title, excerpt, date, and full content
- * Content is structured for readability and demonstrates proper formatting
+ * Blog posts.
+ *
+ * Each post needs:
+ * - id:      unique number (old /blog/<id> links redirect to the slug)
+ * - slug:    URL part, e.g. /blog/<slug> — lowercase words joined by dashes
+ * - title, excerpt
+ * - date:    ISO date (YYYY-MM-DD); used for display, sitemap and structured data
+ * - content: Markdown (headings, **bold**, lists, links, code all work)
  */
 
 export const blogPosts = [
   {
     id: 1,
+    slug: 'building-intelligent-systems-with-rag',
     title: 'Building Intelligent Systems with Retrieval-Augmented Generation',
     excerpt:
       'Explore how RAG transforms AI systems by combining retrieval capabilities with generation models. Learn the fundamentals, architecture patterns, and practical implementation strategies for production-ready RAG systems.',
-    date: 'Mar 15, 2026',
+    date: '2026-03-15',
     content: `
-## Building Intelligent Systems with Retrieval-Augmented Generation
-
 Retrieval-Augmented Generation (RAG) has emerged as one of the most powerful paradigms in modern AI, bridging the gap between static language models and dynamic, knowledge-rich applications.
 
-### What is RAG?
+## What is RAG?
 
 RAG is a hybrid approach that combines two key components:
 
@@ -27,7 +29,7 @@ RAG is a hybrid approach that combines two key components:
 
 Traditional language models are limited by their training data and lack real-time knowledge. RAG overcomes this limitation by augmenting the generation process with dynamic retrieval of relevant documents.
 
-### Why RAG Matters
+## Why RAG Matters
 
 The combination of retrieval and generation provides several critical advantages:
 
@@ -37,7 +39,7 @@ The combination of retrieval and generation provides several critical advantages
 - **Transparency**: Sources can be cited and validated
 - **Cost Efficiency**: No need for frequent model retraining
 
-### RAG Architecture Components
+## RAG Architecture Components
 
 A typical RAG system consists of:
 
@@ -47,7 +49,7 @@ A typical RAG system consists of:
 4. **Retriever**: Finding relevant documents based on queries
 5. **Language Model**: Generating responses using context from retrieved documents
 
-### Implementation Considerations
+## Implementation Considerations
 
 When building RAG systems, consider:
 
@@ -57,23 +59,22 @@ When building RAG systems, consider:
 - **Latency Optimization**: Balancing accuracy with response time
 - **Evaluation Metrics**: Measuring system performance and relevance
 
-### Future of RAG
+## Future of RAG
 
 RAG is rapidly evolving with innovations in multi-hop retrieval, hybrid search, and fine-tuning strategies. Organizations adopting RAG now will gain significant competitive advantages in building intelligent, knowledge-aware applications.
     `,
   },
   {
     id: 2,
+    slug: 'advanced-rag-techniques-agentic-rag',
     title: 'Advanced RAG Techniques: From Vector Search to Agentic RAG',
     excerpt:
       'Dive deep into advanced RAG implementations including multi-vector search, parent document retrievers, and agentic RAG patterns. Discover techniques to maximize accuracy and efficiency in complex scenarios.',
-    date: 'Mar 08, 2026',
+    date: '2026-03-08',
     content: `
-## Advanced RAG Techniques: From Vector Search to Agentic RAG
-
 As RAG systems mature, more sophisticated techniques are emerging to handle complex real-world scenarios. This article explores cutting-edge approaches that push the boundaries of traditional RAG.
 
-### Multi-Vector Retrieval
+## Multi-Vector Retrieval
 
 Multi-vector retrieval systems enhance traditional single-embedding approaches by:
 
@@ -83,7 +84,7 @@ Multi-vector retrieval systems enhance traditional single-embedding approaches b
 
 This approach significantly improves recall and handles diverse query patterns more effectively.
 
-### Parent Document Retrieval
+## Parent Document Retrieval
 
 One challenge with chunked documents is context loss. Parent document retrieval addresses this by:
 
@@ -91,7 +92,7 @@ One challenge with chunked documents is context loss. Parent document retrieval 
 - Returning larger parent documents for generation
 - Maintaining semantic context while improving search speed
 
-### Hybrid Search Strategies
+## Hybrid Search Strategies
 
 Modern RAG systems often combine:
 
@@ -101,7 +102,7 @@ Modern RAG systems often combine:
 
 This hybrid approach captures both semantic and lexical relevance.
 
-### Agentic RAG
+## Agentic RAG
 
 Taking RAG to the next level, agentic RAG introduces:
 
@@ -110,7 +111,7 @@ Taking RAG to the next level, agentic RAG introduces:
 - **Iteration**: Multi-step reasoning with intermediate retrieval
 - **Reflection**: Evaluating and refining results
 
-### Evaluation and Metrics
+## Evaluation and Metrics
 
 Key metrics for advanced RAG systems:
 
@@ -119,7 +120,7 @@ Key metrics for advanced RAG systems:
 - **Latency**: Response time for end users
 - **Cost**: Infrastructure and model expenses
 
-### Best Practices
+## Best Practices
 
 1. Start with solid fundamentals before adding complexity
 2. Monitor and evaluate system performance continuously
@@ -132,16 +133,15 @@ Advanced RAG techniques are opening new possibilities for AI applications. Succe
   },
   {
     id: 3,
+    slug: 'rag-customer-support-chatbots-guide',
     title: 'Practical Guide: Implementing RAG for Customer Support Chatbots',
     excerpt:
       'Learn how to build RAG-powered customer support systems that provide accurate, contextual responses. Includes setup, optimization strategies, and real-world considerations.',
-    date: 'Feb 28, 2026',
+    date: '2026-02-28',
     content: `
-## Practical Guide: Implementing RAG for Customer Support Chatbots
-
 Customer support is one of the most promising applications for RAG systems. This guide walks through implementing a production-ready support chatbot with RAG.
 
-### Requirements for Support RAG Systems
+## Requirements for Support RAG Systems
 
 An effective support RAG system needs:
 
@@ -151,7 +151,7 @@ An effective support RAG system needs:
 - **Quality Control**: Mechanisms to ensure response accuracy
 - **Feedback Loop**: Learning from customer interactions
 
-### Architecture Design
+## Architecture Design
 
 A scalable support RAG architecture includes:
 
@@ -161,37 +161,37 @@ A scalable support RAG architecture includes:
 4. **LLM Integration**: Generating helpful responses
 5. **Quality Assurance**: Human review and feedback
 
-### Implementation Steps
+## Implementation Steps
 
-#### Step 1: Knowledge Base Preparation
+### Step 1: Knowledge Base Preparation
 
 - Gather all documentation, FAQs, and support materials
 - Standardize formatting and structure
 - Remove outdated or conflicting information
 - Create a metadata schema for better retrieval
 
-#### Step 2: Embedding and Indexing
+### Step 2: Embedding and Indexing
 
 - Select appropriate embedding models
 - Configure optimal chunking strategies
 - Set up a vector database (Pinecone, Weaviate, etc.)
 - Create indexing pipelines for continuous updates
 
-#### Step 3: Retrieval Configuration
+### Step 3: Retrieval Configuration
 
 - Tune similarity thresholds
 - Implement ranking strategies
 - Add filters for relevant information
 - Monitor retrieval accuracy
 
-#### Step 4: LLM Integration
+### Step 4: LLM Integration
 
 - Select appropriate language models
 - Design prompts that leverage retrieved context
 - Implement safety guardrails
 - Handle edge cases and fallbacks
 
-### Optimization Strategies
+## Optimization Strategies
 
 **Performance Optimization:**
 - Cache frequently retrieved documents
@@ -208,7 +208,7 @@ A scalable support RAG architecture includes:
 - Use smaller models where appropriate
 - Batch processing for background tasks
 
-### Monitoring and Maintenance
+## Monitoring and Maintenance
 
 Key metrics to monitor:
 
@@ -218,21 +218,14 @@ Key metrics to monitor:
 - User satisfaction scores
 - Error rates and failures
 
-### Common Challenges and Solutions
+## Common Challenges and Solutions
 
-**Challenge: Incomplete Documentation**
-Solution: Implement feedback mechanisms to identify knowledge gaps
+- **Incomplete Documentation:** Implement feedback mechanisms to identify knowledge gaps
+- **Outdated Information:** Set up regular documentation review processes
+- **Irrelevant Retrievals:** Tune chunking size and implement better ranking
+- **Hallucinations:** Enforce grounding in retrieved documents
 
-**Challenge: Outdated Information**
-Solution: Set up regular documentation review processes
-
-**Challenge: Irrelevant Retrievals**
-Solution: Tune chunking size and implement better ranking
-
-**Challenge: Hallucinations**
-Solution: Enforce grounding in retrieved documents
-
-### Conclusion
+## Conclusion
 
 RAG-powered support systems are transforming customer service by providing immediate, accurate responses. Success requires careful implementation, continuous monitoring, and regular optimization. Start with strong fundamentals and build sophistication gradually.
     `,

@@ -1,70 +1,51 @@
-# Getting Started with Create React App
+# Muhammad Rian – Portfolio
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Personal site and blog of Muhammad Rian, AI Engineer. Built with React 19, React Router 7, Tailwind CSS and Vite.
+Every page is pre-rendered to static HTML at build time, so Google and AI crawlers can read the full content without running JavaScript.
 
-## Available Scripts
+## Commands
 
-In the project directory, you can run:
+| Command | What it does |
+|---|---|
+| `npm install` | Install dependencies |
+| `npm run dev` | Local dev server at http://localhost:5173 |
+| `npm run build` | Production build into `dist/` (pre-rendered pages, sitemap, robots.txt, llms.txt) |
+| `npm run preview` | Serve the production build locally |
+| `npm test` | Run the tests |
 
-### `npm start`
+## Before you deploy
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+1. Copy `.env.example` to `.env` and set your real domain:
+   ```
+   VITE_SITE_URL=https://your-real-domain.com
+   ```
+   On Netlify / Vercel / Cloudflare Pages, add the same variable in the project's environment settings instead.
+   Without it, the sitemap and canonical links point to a placeholder.
+2. Optional: add EmailJS keys (see `.env.example`) so newsletter sign-ups are emailed to you.
+   Without them, the form opens the visitor's email app with a pre-filled request.
+3. Build command: `npm run build`, publish directory: `dist`.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## After you deploy: get indexed
 
-### `npm test`
+1. Open [Google Search Console](https://search.google.com/search-console), add your domain and verify it.
+2. Under **Sitemaps**, submit `https://your-domain.com/sitemap.xml`.
+3. Use **URL Inspection** on a blog post and click **Request indexing**.
+4. Optional: do the same in [Bing Webmaster Tools](https://www.bing.com/webmasters) (Bing also powers ChatGPT search and DuckDuckGo).
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Writing a new blog post
 
-### `npm run build`
+Add an entry to `src/data/blogs.js` with a unique `id`, a `slug`, `title`, `excerpt`, `date` (YYYY-MM-DD) and Markdown `content`.
+Start sections with `##`. The post automatically gets its page, sitemap entry, structured data and an llms.txt entry on the next build.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Project layout
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+```
+index.html              HTML template (head tags are filled in per page at build time)
+public/                 Favicon, app icons, social preview image, manifest
+scripts/prerender.js    Build step: static HTML per page + sitemap.xml, robots.txt, llms.txt
+src/site.config.js      Name, links, description, site URL — edit here once
+src/data/blogs.js       Blog posts (Markdown)
+src/lib/seo.js          Titles, meta tags, Open Graph and JSON-LD for every page
+src/components/         Navbar, Footer, Hero, Services, BlogCard, Newsletter, …
+src/pages/              Home, BlogList, BlogPost, NotFound
+```

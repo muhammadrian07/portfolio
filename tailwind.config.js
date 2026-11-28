@@ -1,40 +1,32 @@
+import typography from '@tailwindcss/typography';
+
 /** @type {import('tailwindcss').Config} */
-module.exports = {
-  content: [
-    './public/index.html',
-    './src/**/*.{js,jsx,ts,tsx}',
-  ],
+export default {
+  content: ['./index.html', './src/**/*.{js,jsx}'],
   theme: {
     extend: {
       colors: {
-        'bg-dark': '#111827',
-        'text-primary': '#FFFFFF',
-        'text-secondary': '#9CA3AF',
-        'text-tertiary': '#D1D5DB',
-        'accent-green': '#257718',
-        'border-dark': '#3F4A5C',
+        'bg-dark': '#0F172A',
+        surface: '#151F32',
+        'text-primary': '#F8FAFC',
+        'text-secondary': '#94A3B8',
+        'text-tertiary': '#CBD5E1',
+        // Brighter green: readable on the dark background (WCAG AA), unlike the old #257718
+        'accent-green': '#22C55E',
+        'accent-green-dark': '#16A34A',
+        'border-dark': '#1E293B',
       },
       fontFamily: {
-        'logo': ['Style Script', 'cursive'],
-        'body': ['Open Sans', 'sans-serif'],
+        logo: ['"Style Script"', 'cursive'],
+        body: ['"Open Sans"', 'system-ui', 'sans-serif'],
       },
       fontSize: {
-        'logo': '27px',
-        'hero-title': '68px',
-        'blog-heading': '41px',
-        'blog-card-title': '23px',
-        'blog-card-excerpt': '18px',
+        logo: '30px',
       },
-      fontWeight: {
-        'logo': 400,
-        'hero': 800,
-        'blog-card-excerpt': 500,
-      },
-      lineHeight: {
-        'blog-content': '32px',
+      maxWidth: {
+        content: '72rem',
       },
     },
   },
-  plugins: [],
-}
-
+  plugins: [typography],
+};

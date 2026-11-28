@@ -1,34 +1,44 @@
-import React from 'react';
-import Navbar from '../components/Navbar';
+import { Link } from 'react-router';
 import Hero from '../components/Hero';
+import Services from '../components/Services';
+import BlogCard from '../components/BlogCard';
 import Newsletter from '../components/Newsletter';
+import { ArrowRightIcon } from '../components/Icons';
+import { getAllPosts } from '../lib/posts';
 
-/**
- * Home Page
- * 
- * Main landing page featuring:
- * - Navigation bar
- * - Hero section with introduction and social links
- * - Newsletter subscription section
- * 
- * This page welcomes visitors and provides key information about Rian,
- * along with ways to stay connected and subscribe for updates.
- */
 function Home() {
+  const latestPosts = getAllPosts().slice(0, 3);
+
   return (
-    <div className="min-h-screen bg-bg-dark flex flex-col">
-      {/* Navigation */}
-      <Navbar />
+    <>
+      <Hero />
+      <Services />
 
-      {/* Main Content */}
-      <main className="flex-grow">
-        {/* Hero Section */}
-        <Hero />
+      <section aria-labelledby="latest-heading" className="border-t border-border-dark">
+        <div className="mx-auto max-w-content px-4 py-20 sm:px-6 lg:px-8">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="text-sm font-semibold uppercase tracking-widest text-accent-green">Writing</p>
+              <h2 id="latest-heading" className="mt-2 text-3xl font-bold tracking-tight text-text-primary sm:text-4xl">
+                Latest articles
+              </h2>
+            </div>
+            <Link to="/blog" className="inline-flex items-center gap-1.5 font-semibold text-accent-green hover:opacity-80">
+              View all posts
+              <ArrowRightIcon />
+            </Link>
+          </div>
 
-        {/* Newsletter Subscription Section */}
-        <Newsletter />
-      </main>
-    </div>
+          <div className="mt-12 grid gap-6 lg:grid-cols-3">
+            {latestPosts.map((post) => (
+              <BlogCard key={post.slug} post={post} headingLevel="h3" />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <Newsletter />
+    </>
   );
 }
 
