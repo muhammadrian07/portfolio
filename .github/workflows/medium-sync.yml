@@ -1,0 +1,45 @@
+# Checks Medium for new posts every 6 hours. When there is one, it commits the
+# post to src/content/medium/, and that push makes Vercel rebuild and publish the site.
+# Run it by hand any time: GitHub → Actions → "Sync Medium posts" → Run workflow.
+name: Sync Medium posts
+
+on:
+  schedule:
+    - cron: '17 */6 * * *' # every 6 hours (UTC), at :17 to avoid the busy top of the hour
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: medium-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      - name: Fetch Medium feed
+        run: npm run sync:medium
+
+      - name: Commit new or updated posts
+        run: |
+          git add src/content/medium
+          if git diff --staged --quiet; then
+            echo "No new Medium posts."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: sync Medium posts"
+          git push

@@ -1,51 +1,103 @@
 # Muhammad Rian – Portfolio
 
-Personal site and blog of Muhammad Rian, AI Engineer. Built with React 19, React Router 7, Tailwind CSS and Vite.
-Every page is pre-rendered to static HTML at build time, so Google and AI crawlers can read the full content without running JavaScript.
+Personal site and blog of Muhammad Rian, Full-Stack AI Engineer — live at
+[portfolio-tech-learners.vercel.app](https://portfolio-tech-learners.vercel.app).
+
+Built with React 19, React Router 7, Tailwind CSS and Vite. Every page is pre-rendered to static HTML at
+build time, so Google and AI crawlers read the full content without running JavaScript. Articles published
+on [Medium](https://medium.com/@rayankhanz1001) appear on the blog automatically.
 
 ## Commands
 
-| Command | What it does |
-|---|---|
-| `npm install` | Install dependencies |
-| `npm run dev` | Local dev server at http://localhost:5173 |
-| `npm run build` | Production build into `dist/` (pre-rendered pages, sitemap, robots.txt, llms.txt) |
-| `npm run preview` | Serve the production build locally |
-| `npm test` | Run the tests |
+| Command               | What it does                                               |
+| --------------------- | ---------------------------------------------------------- |
+| `npm install`         | Install dependencies (Node version in `.nvmrc`)            |
+| `npm run dev`         | Local dev server at http://localhost:5173                  |
+| `npm run build`       | Sync Medium, then build the pre-rendered site into `dist/` |
+| `npm run preview`     | Serve the production build locally                         |
+| `npm test`            | Run all tests                                              |
+| `npm run lint`        | Check code for mistakes (ESLint)                           |
+| `npm run format`      | Format all files (Prettier)                                |
+| `npm run check`       | Lint + formatting check + tests — the same checks CI runs  |
+| `npm run sync:medium` | Pull new posts from Medium now                             |
 
-## Before you deploy
-
-1. Copy `.env.example` to `.env` and set your real domain:
-   ```
-   VITE_SITE_URL=https://your-real-domain.com
-   ```
-   On Netlify / Vercel / Cloudflare Pages, add the same variable in the project's environment settings instead.
-   Without it, the sitemap and canonical links point to a placeholder.
-2. Optional: add EmailJS keys (see `.env.example`) so newsletter sign-ups are emailed to you.
-   Without them, the form opens the visitor's email app with a pre-filled request.
-3. Build command: `npm run build`, publish directory: `dist`.
-
-## After you deploy: get indexed
-
-1. Open [Google Search Console](https://search.google.com/search-console), add your domain and verify it.
-2. Under **Sitemaps**, submit `https://your-domain.com/sitemap.xml`.
-3. Use **URL Inspection** on a blog post and click **Request indexing**.
-4. Optional: do the same in [Bing Webmaster Tools](https://www.bing.com/webmasters) (Bing also powers ChatGPT search and DuckDuckGo).
-
-## Writing a new blog post
-
-Add an entry to `src/data/blogs.js` with a unique `id`, a `slug`, `title`, `excerpt`, `date` (YYYY-MM-DD) and Markdown `content`.
-Start sections with `##`. The post automatically gets its page, sitemap entry, structured data and an llms.txt entry on the next build.
-
-## Project layout
+## Project structure
 
 ```
-index.html              HTML template (head tags are filled in per page at build time)
-public/                 Favicon, app icons, social preview image, manifest
-scripts/prerender.js    Build step: static HTML per page + sitemap.xml, robots.txt, llms.txt
-src/site.config.js      Name, links, description, site URL — edit here once
-src/data/blogs.js       Blog posts (Markdown)
-src/lib/seo.js          Titles, meta tags, Open Graph and JSON-LD for every page
-src/components/         Navbar, Footer, Hero, Services, BlogCard, Newsletter, …
-src/pages/              Home, BlogList, BlogPost, NotFound
+├── .github/workflows/
+│   ├── ci.yml               lint, format check, tests and build on every push / pull request
+│   └── medium-sync.yml      pulls new Medium posts every 6 hours
+├── public/                  copied to the site as-is: icons, share image, web manifest
+├── scripts/                 Node tools that run at build time (never sent to visitors)
+│   ├── sync-medium.js       Medium RSS → src/content/medium/   (+ sync-medium.test.js)
+│   └── prerender.js         HTML for every page, sitemap.xml, robots.txt, llms.txt
+├── src/
+│   ├── main.jsx             starts the site in the browser
+│   ├── entry-server.jsx     renders pages to HTML during the build
+│   ├── app/                 App.jsx (routes) and Layout.jsx (navbar + page + footer)
+│   ├── pages/               one file per route — they only arrange features
+│   ├── features/            everything for one part of the site lives together
+│   │   ├── home/            Hero, Services, LatestPosts
+│   │   ├── blog/            BlogCard, Pagination, PostHeader, PostBody, RelatedPosts,
+│   │   │                    MediumCallout, posts.js (all post data), mediumContent.js, frontmatter.js
+│   │   └── newsletter/      Newsletter
+│   ├── components/          shared building blocks
+│   │   ├── layout/          Navbar, Footer
+│   │   └── ui/              Icons, SocialLinks
+│   ├── seo/                 meta.js (titles, canonical, JSON-LD, sitemap) and Seo.jsx
+│   ├── config/site.js       name, links, site URL, description — edit once, used everywhere
+│   ├── content/             the writing, kept apart from the code (see src/content/README.md)
+│   │   ├── posts/           your own posts, one Markdown file each
+│   │   └── medium/          synced from Medium — don't edit by hand
+│   ├── styles/index.css     global styles (Tailwind)
+│   └── test/                test setup and whole-app tests
+└── dist/                    the built website (generated by npm run build, not committed)
 ```
+
+Tests sit next to the code they check (`Pagination.jsx` → `Pagination.test.js`). Imports use the `@/`
+alias for `src/` (`import { site } from '@/config/site'`).
+
+## Writing a post
+
+Create `src/content/posts/my-post-title.md` (the file name becomes the URL `/blog/my-post-title`):
+
+```markdown
+---
+id: 4
+title: 'My post title'
+excerpt: 'One or two sentences for the blog list and search results.'
+date: 2026-12-01
+tags: ['machine-learning', 'llm']
+---
+
+Intro paragraph…
+
+## First section
+```
+
+The post gets its page, sitemap entry, structured data and an `llms.txt` entry on the next build.
+
+## Medium posts (automatic)
+
+1. `.github/workflows/medium-sync.yml` runs every 6 hours (or by hand: GitHub → Actions → **Sync Medium posts** →
+   Run workflow).
+2. It runs `npm run sync:medium`, which reads the Medium RSS feed and saves new posts to `src/content/medium/`
+   (`posts.json` for the list, `articles/<slug>.html` for each article). Old posts are never removed.
+3. If something new was saved, it commits it; that push makes Vercel rebuild and publish the site.
+
+Every Vercel build also checks the feed once, so a manual redeploy picks up the newest post too. Each Medium
+article gets its own pre-rendered page with a canonical link to the Medium original, so search engines never
+treat it as duplicate content.
+
+**One-time setup:** GitHub → Settings → Actions → General → Workflow permissions → **Read and write permissions**,
+so the workflow can commit.
+
+## Deploying
+
+Vercel builds with `npm run build` and serves `dist/` (see `vercel.json`). The site URL defaults to the Vercel
+address; set `VITE_SITE_URL` in Vercel's environment variables when you move to a custom domain. Optional
+EmailJS keys for the newsletter are listed in `.env.example`.
+
+After deploying, submit `https://portfolio-tech-learners.vercel.app/sitemap.xml` in
+[Google Search Console](https://search.google.com/search-console) and
+[Bing Webmaster Tools](https://www.bing.com/webmasters).

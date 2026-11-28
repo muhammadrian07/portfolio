@@ -1,0 +1,227 @@
+[
+  {
+    "id": "14a0255fa2b2",
+    "slug": "s3-conditional-writes-stop-two-jobs-from-overwriting-the-same-key",
+    "title": "S3 Conditional Writes: Stop Two Jobs From Overwriting the Same Key",
+    "excerpt": "Two workers finish the same job and both write reports/2026–11–05.json. Without a check, the second write wins and nobody sees an error. With S3 conditional writes, the second one…",
+    "date": "2026-11-28",
+    "publishedAt": "2026-11-28T20:17:30.000Z",
+    "updatedAt": "2026-11-28T20:17:30.022Z",
+    "tags": [
+      "amazon-s3",
+      "data-engineering",
+      "software-engineering",
+      "aws",
+      "cloud-computing"
+    ],
+    "image": null,
+    "readingMinutes": 1,
+    "wordCount": 341,
+    "isPreview": false,
+    "mediumUrl": "https://medium.com/@rayankhanz1001/s3-conditional-writes-stop-two-jobs-from-overwriting-the-same-key-14a0255fa2b2"
+  },
+  {
+    "id": "7922eab77889",
+    "slug": "self-attention-mechanism-a-worked-example-by-hand-then-checked-in-numpy",
+    "title": "Self-Attention Mechanism: A Worked Example by Hand, Then Checked in NumPy",
+    "excerpt": "The word “chase” in the heatmap above gives 0.002 of its attention to itself and splits the rest almost exactly in half between “cats” and “mice”. Nobody told it to. That split…",
+    "date": "2026-11-28",
+    "publishedAt": "2026-11-28T19:22:20.000Z",
+    "updatedAt": "2026-11-28T19:22:20.815Z",
+    "tags": [
+      "deep-learning",
+      "artificial-intelligence",
+      "transformers",
+      "nlp",
+      "machine-learning"
+    ],
+    "image": "https://cdn-images-1.medium.com/max/1024/1*SGBn3OigzaNHfh-GK_rxvw.png",
+    "readingMinutes": 12,
+    "wordCount": 2807,
+    "isPreview": false,
+    "mediumUrl": "https://medium.com/@rayankhanz1001/self-attention-mechanism-a-worked-example-by-hand-then-checked-in-numpy-7922eab77889"
+  },
+  {
+    "id": "33cc84bc76e2",
+    "slug": "mixture-of-experts-explained-the-router-math-worked-by-hand-and-what-this-weeks-sparse-models",
+    "title": "Mixture of Experts Explained: The Router Math Worked by Hand, and What This Week’s Sparse Models Point To for 2027",
+    "excerpt": "On November 25, 2026, three teams put out sparse models or reports about them on the same day. KRAFTON released Raon-1 mini, which uses 4.3B of its 28.8B parameters per token.",
+    "date": "2026-11-28",
+    "publishedAt": "2026-11-28T19:01:09.000Z",
+    "updatedAt": "2026-11-28T19:01:09.248Z",
+    "tags": [
+      "artificial-intelligence",
+      "llm",
+      "mixture-of-experts",
+      "deep-learning",
+      "machine-learning"
+    ],
+    "image": "https://cdn-images-1.medium.com/max/1024/1*9wOY22uNl6KrGhtKftF3aQ.png",
+    "readingMinutes": 14,
+    "wordCount": 3117,
+    "isPreview": false,
+    "mediumUrl": "https://medium.com/@rayankhanz1001/mixture-of-experts-explained-the-router-math-worked-by-hand-and-what-this-weeks-sparse-models-33cc84bc76e2"
+  },
+  {
+    "id": "4ca4678b969c",
+    "slug": "backpropagation-example-a-tiny-neural-network-worked-by-hand-then-checked-in-pytorch",
+    "title": "Backpropagation Example: A Tiny Neural Network Worked by Hand, Then Checked in PyTorch",
+    "excerpt": "Nine gradients. That’s all it takes to train the network in the picture above for one step, and you can get every one of them with a pencil. In this backpropagation example I take…",
+    "date": "2026-11-24",
+    "publishedAt": "2026-11-24T14:53:16.000Z",
+    "updatedAt": "2026-11-24T14:53:16.747Z",
+    "tags": [
+      "machine-learning",
+      "deep-learning",
+      "neural-networks",
+      "backpropagation",
+      "python"
+    ],
+    "image": "https://cdn-images-1.medium.com/max/1024/1*Y3q4JZEplnGHvI4kap5cKg.png",
+    "readingMinutes": 12,
+    "wordCount": 2654,
+    "isPreview": false,
+    "mediumUrl": "https://medium.com/@rayankhanz1001/backpropagation-example-a-tiny-neural-network-worked-by-hand-then-checked-in-pytorch-4ca4678b969c"
+  },
+  {
+    "id": "4688a8112c01",
+    "slug": "support-vector-machine-example-the-maximum-margin-hinge-loss-and-the-kernel-trick-worked-by-hand",
+    "title": "Support Vector Machine Example: The Maximum Margin, Hinge Loss and the Kernel Trick, Worked by Hand",
+    "excerpt": "Eight points, two classes, and one question: where do you draw the line? Logistic regression would give you a line. So would a perceptron, and a dozen other lines would separate…",
+    "date": "2026-11-24",
+    "publishedAt": "2026-11-24T02:51:45.000Z",
+    "updatedAt": "2026-11-24T02:51:45.523Z",
+    "tags": [
+      "machine-learning",
+      "data-science",
+      "artificial-intelligence",
+      "support-vector-machine"
+    ],
+    "image": "https://cdn-images-1.medium.com/max/1024/1*OExj-tEVQgTuCUCvDmUtaQ.png",
+    "readingMinutes": 11,
+    "wordCount": 2628,
+    "isPreview": false,
+    "mediumUrl": "https://medium.com/@rayankhanz1001/support-vector-machine-example-the-maximum-margin-hinge-loss-and-the-kernel-trick-worked-by-hand-4688a8112c01"
+  },
+  {
+    "id": "1d555f8f7bef",
+    "slug": "muon-optimizer-in-2027-the-linear-algebra-behind-adamws-challenger-worked-by-hand",
+    "title": "Muon Optimizer in 2027: The Linear Algebra Behind AdamW’s Challenger, Worked by Hand",
+    "excerpt": "Take a 2×2 gradient matrix, [[3, 0], [4, 5]]. A plain momentum step pushes the weights 3 times harder in one direction than in the other. The Muon optimizer throws that imbalance…",
+    "date": "2026-11-24",
+    "publishedAt": "2026-11-24T02:37:25.000Z",
+    "updatedAt": "2026-11-24T02:37:25.155Z",
+    "tags": [
+      "deep-learning",
+      "artificial-intelligence",
+      "machine-learning",
+      "optimization",
+      "linear-algebra"
+    ],
+    "image": "https://cdn-images-1.medium.com/max/1024/1*XE8cONmqUYhFgKpY7qMBSQ.png",
+    "readingMinutes": 12,
+    "wordCount": 2695,
+    "isPreview": false,
+    "mediumUrl": "https://medium.com/@rayankhanz1001/muon-optimizer-in-2027-the-linear-algebra-behind-adamws-challenger-worked-by-hand-1d555f8f7bef"
+  },
+  {
+    "id": "282763555d10",
+    "slug": "singular-value-decomposition-example-svd-by-hand-on-a-2-2-matrix-then-a-tiny-movie-ratings-model",
+    "title": "Singular Value Decomposition Example: SVD by Hand on a 2×2 Matrix, Then a Tiny Movie-Ratings Model",
+    "excerpt": "Take the matrix A = [[3, 0], [4, 5]] and multiply it by every point on a circle of radius 1. You get an ellipse. Its longest radius is 6.708 and its shortest is 2.236.",
+    "date": "2026-11-18",
+    "publishedAt": "2026-11-18T08:17:50.000Z",
+    "updatedAt": "2026-11-18T08:17:50.440Z",
+    "tags": [
+      "data-science",
+      "python",
+      "machine-learning",
+      "linear-algebra",
+      "mathematics"
+    ],
+    "image": "https://cdn-images-1.medium.com/max/1024/1*_C3Jzai67cHxRIG8DtWkbA.png",
+    "readingMinutes": 9,
+    "wordCount": 2003,
+    "isPreview": false,
+    "mediumUrl": "https://medium.com/@rayankhanz1001/singular-value-decomposition-example-svd-by-hand-on-a-2-2-matrix-then-a-tiny-movie-ratings-model-282763555d10"
+  },
+  {
+    "id": "3ceea71801d1",
+    "slug": "gradient-boosting-in-2027-a-worked-example-by-hand-then-what-xgboost-lightgbm-and-tabpfn-are",
+    "title": "Gradient Boosting in 2027: A Worked Example by Hand, Then What XGBoost, LightGBM and TabPFN Are Changing",
+    "excerpt": "Six orders. One item takes 2 minutes to pack, six items take 15. A model that predicts the average for every order is off by 6 minutes on the smallest one. Three tiny trees later,…",
+    "date": "2026-11-12",
+    "publishedAt": "2026-11-12T08:20:24.000Z",
+    "updatedAt": "2026-11-12T08:20:24.444Z",
+    "tags": [
+      "machine-learning",
+      "data-science"
+    ],
+    "image": "https://cdn-images-1.medium.com/max/1024/1*pt-qIVG-GevjtHXiPjjxlw.png",
+    "readingMinutes": 12,
+    "wordCount": 2654,
+    "isPreview": false,
+    "mediumUrl": "https://medium.com/@rayankhanz1001/gradient-boosting-in-2027-a-worked-example-by-hand-then-what-xgboost-lightgbm-and-tabpfn-are-3ceea71801d1"
+  },
+  {
+    "id": "dbf7388cee2a",
+    "slug": "decision-tree-example-entropy-information-gain-and-gini-impurity-worked-by-hand",
+    "title": "Decision Tree Example: Entropy, Information Gain and Gini Impurity, Worked by Hand",
+    "excerpt": "Ten people tried a product for free. Four upgraded to the paid plan. For each person I know three things: how many sessions they had in their first week, whether they signed up on…",
+    "date": "2026-11-11",
+    "publishedAt": "2026-11-11T10:08:02.000Z",
+    "updatedAt": "2026-11-11T10:08:02.106Z",
+    "tags": [
+      "data-science",
+      "machine-learning",
+      "decision-tree"
+    ],
+    "image": "https://cdn-images-1.medium.com/max/1024/1*x0ndsJNKbKm-ZNxy9Ui7Dw.png",
+    "readingMinutes": 9,
+    "wordCount": 2123,
+    "isPreview": false,
+    "mediumUrl": "https://medium.com/@rayankhanz1001/decision-tree-example-entropy-information-gain-and-gini-impurity-worked-by-hand-dbf7388cee2a"
+  },
+  {
+    "id": "b04f70f48651",
+    "slug": "principal-component-analysis-example-pca-by-hand-on-five-points-checked-in-numpy",
+    "title": "Principal Component Analysis Example: PCA by Hand on Five Points, Checked in NumPy",
+    "excerpt": "Five points. Two features. One line that keeps 85.7% of the information. That’s the whole principal component analysis example below, and I picked the numbers so every step comes…",
+    "date": "2026-11-10",
+    "publishedAt": "2026-11-10T07:41:59.000Z",
+    "updatedAt": "2026-11-10T07:41:59.932Z",
+    "tags": [
+      "statistics",
+      "data-science",
+      "apc",
+      "python",
+      "machine-learning"
+    ],
+    "image": "https://cdn-images-1.medium.com/max/1024/1*sVml4-i56K2kDv9A6iUSag.png",
+    "readingMinutes": 8,
+    "wordCount": 1870,
+    "isPreview": false,
+    "mediumUrl": "https://medium.com/@rayankhanz1001/principal-component-analysis-example-pca-by-hand-on-five-points-checked-in-numpy-b04f70f48651"
+  },
+  {
+    "id": "c83763830829",
+    "slug": "logistic-regression-example-predicting-churn-from-support-tickets-worked-by-hand",
+    "title": "Logistic Regression Example: Predicting Churn From Support Tickets, Worked by Hand",
+    "excerpt": "Eight customers. For each one I know how many support tickets they opened last month and whether they cancelled. A customer with 5 tickets walks in: how likely are they to leave?",
+    "date": "2026-11-10",
+    "publishedAt": "2026-11-10T07:18:46.000Z",
+    "updatedAt": "2026-11-10T07:18:46.358Z",
+    "tags": [
+      "data-science",
+      "logistic-regression",
+      "statistics",
+      "python",
+      "machine-learning"
+    ],
+    "image": "https://cdn-images-1.medium.com/max/1024/1*WUyKZZqWqwd7fS2g2i8xcw.png",
+    "readingMinutes": 9,
+    "wordCount": 1984,
+    "isPreview": false,
+    "mediumUrl": "https://medium.com/@rayankhanz1001/logistic-regression-example-predicting-churn-from-support-tickets-worked-by-hand-c83763830829"
+  }
+]
